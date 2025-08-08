@@ -1,0 +1,246 @@
+// import User from "../model/userModel.js";
+//  import { validateUserData } from "../utils/validation.js"; // Import the validation utility
+//  import bcrypt from 'bcryptjs';
+//  import jwt from 'jsonwebtoken';
+ 
+ 
+// export const create = async (req, res) => {
+//     try {
+//         // Validate user data
+//         const errors = validateUserData(req.body);
+//         if (errors.length > 0) {
+//             return res.status(400).json({ errors });
+//         }
+
+//         // Set role if not provided, defaulting to 'Public'
+//         // const userData = new User({
+//         //     ...req.body,
+//         //     role: req.body.role || 'Public'  // Ensure the role is set
+//         // });
+//         const userData = new User(req.body);  // Don't override role manually
+
+
+//         // Save user data to the database
+//         const savedData = await userData.save();
+
+//         // Send saved data as response
+//         res.status(200).json(savedData);
+
+//     } catch (error) {
+//         res.status(500).json({ error: error.message });
+//     }
+// };
+
+// // Get all users
+// export const getAll = async (req, res) => {
+//     try {
+//         const userData = await User.find();
+//         if (!userData || userData.length === 0) {
+//             return res.status(404).json({ msg: "User data not found" });
+//         }
+//         res.status(200).json(userData);
+
+//     } catch (error) {
+//         res.status(500).json({ error: error.message });
+//     }
+// };
+
+// // Get a single user by ID
+// export const getOne = async (req, res) => {
+//     try {
+//         const id = req.params.id;
+//         const userExist = await User.findById(id);
+//         if (!userExist) {
+//             return res.status(404).json({ msg: "User not found" });
+//         }
+//         res.status(200).json(userExist);
+
+//     } catch (error) {
+//         res.status(500).json({ error: error.message });
+//     }
+// };
+
+// // Update a user by ID
+// export const update = async (req, res) => {
+//     try {
+//         const id = req.params.id;
+//         const userExist = await User.findById(id);
+//         if (!userExist) {
+//             return res.status(401).json({ msg: "User not found" });
+//         }
+
+//         // Validate user data
+//         const errors = validateUserData(req.body);
+//         if (errors.length > 0) {
+//             return res.status(400).json({ errors });
+//         }
+
+//         // Update user data
+//         const updatedData = await User.findByIdAndUpdate(id, req.body, { new: true });
+//         res.status(200).json(updatedData);
+
+//     } catch (error) {
+//         res.status(500).json({ error: error.message });
+//     }
+// };
+
+// // Delete a user by ID
+// export const deleteUser = async (req, res) => {
+//     try {
+//         const id = req.params.id;
+//         const userExist = await User.findById(id);
+//         if (!userExist) {
+//             return res.status(404).json({ msg: "User not found" });
+//         }
+
+//         await User.findByIdAndDelete(id);
+//         res.status(200).json({ msg: "User deleted successfully" });
+
+//     } catch (error) {
+//         res.status(500).json({ error: error.message });
+//     }
+// };
+// // const validateUserData = (data) => {
+// //     const errors = [];
+
+// //     if (!data.fname) errors.push("First name is required");
+// //     if (!data.lname) errors.push("Last name is required");
+// //     if (!data.email) errors.push("Email is required");
+// //     if (!data.password) errors.push("Password is required");
+
+// //     // Optional: Validate role if provided
+// //     if (data.role !== undefined && data.role !== '' && !['Admin', 'User', 'Public'].includes(data.role)) {
+// //         errors.push("Invalid role");
+// //     }
+    
+
+// //     return errors;
+// // }
+
+import User from "../model/userModel.js";
+ import { validateUserData } from "../utils/validation.js"; // Import the validation utility
+
+export const register = async (req, res) => {
+    try {
+        // Validate user data
+        const errors = validateUserData(req.body);
+        if (errors.length > 0) {
+            return res.status(400).json({ errors });
+        }
+
+        // Set role if not provided, defaulting to 'Public'
+        // const userData = new User({
+        //     ...req.body,
+        //     role: req.body.role || 'Public'  // Ensure the role is set
+        // });
+        const userData = new User(req.body);  // Don't override role manually
+
+
+        // Save user data to the database
+        const savedData = await userData.save();
+
+        // Send saved data as response
+        res.status(200).json(savedData);
+
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+
+
+export const create = async (req, res) => {
+    try {
+        // Validate user data
+        const errors = validateUserData(req.body);
+        if (errors.length > 0) {
+            return res.status(400).json({ errors });
+        }
+
+        // Set role if not provided, defaulting to 'Public'
+        // const userData = new User({
+        //     ...req.body,
+        //     role: req.body.role || 'Public'  // Ensure the role is set
+        // });
+        const userData = new User(req.body);  // Don't override role manually
+
+
+        // Save user data to the database
+        const savedData = await userData.save();
+
+        // Send saved data as response
+        res.status(200).json(savedData);
+
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+// Get all users
+export const getAll = async (req, res) => {
+    try {
+        const userData = await User.find();
+        if (!userData || userData.length === 0) {
+            return res.status(404).json({ msg: "User data not found" });
+        }
+        res.status(200).json(userData);
+
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+// Get a single user by ID
+export const getOne = async (req, res) => {
+    try {
+        const id = req.params.id;
+        const userExist = await User.findById(id);
+        if (!userExist) {
+            return res.status(404).json({ msg: "User not found" });
+        }
+        res.status(200).json(userExist);
+
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+// Update a user by ID
+export const update = async (req, res) => {
+    try {
+        const id = req.params.id;
+        const userExist = await User.findById(id);
+        if (!userExist) {
+            return res.status(401).json({ msg: "User not found" });
+        }
+
+        // Validate user data
+        const errors = validateUserData(req.body);
+        if (errors.length > 0) {
+            return res.status(400).json({ errors });
+        }
+
+        // Update user data
+        const updatedData = await User.findByIdAndUpdate(id, req.body, { new: true });
+        res.status(200).json(updatedData);
+
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+// Delete a user by ID
+export const deleteUser = async (req, res) => {
+    try {
+        const id = req.params.id;
+        const userExist = await User.findById(id);
+        if (!userExist) {
+            return res.status(404).json({ msg: "User not found" });
+        }
+
+        await User.findByIdAndDelete(id);
+        res.status(200).json({ msg: "User deleted successfully" });
+
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};

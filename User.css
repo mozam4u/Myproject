@@ -1,0 +1,273 @@
+User.css
+
+body {
+    background: linear-gradient(135deg, #c3ecff, #f3d6ff);
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+  }
+  
+  .userTable {
+    max-width: 960px;
+    margin: 60px auto;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #333;
+  }
+  
+  .addButton {
+    display: inline-block;
+    padding: 12px 25px;
+    background: linear-gradient(135deg, #6e8efb, #a777e3);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  }
+  
+  .addButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  }
+  
+  table {
+    width: 70%;
+    border-collapse: separate;
+    border-spacing: 0 12px;
+    background-color: transparent;
+  }
+  
+  th, td {
+    padding: 16px 20px;
+    text-align: left;
+  }
+  
+  thead th {
+    background-color: rgba(255, 255, 255, 0.7);
+    color: #333;
+    font-size: 17px;
+    font-weight: 600;
+    border-bottom: 2px solid #ddd;
+  }
+  
+  tbody tr {
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+  }
+  
+  tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.8);
+    transform: scale(1.01);
+  }
+  
+  td {
+    color: #ac10d3;
+    font-size: 15px;
+    vertical-align: middle;
+  }
+  
+  button {
+    background: linear-gradient(135deg, #ff6a6a, #c1d3c3);
+    border: none;
+    color: rgb(105, 39, 39);
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    margin-right: 10px;
+    transition: background 0.3s ease, transform 0.2s;
+  }
+
+  
+  
+  button:hover {
+    background: linear-gradient(135deg, #e74c3c, #a15e57);
+    transform: translateY(-2px);
+  }
+  
+  a {
+    color: #6e8efb;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  
+  a:hover {
+    color: #4e6ee9;
+    text-decoration: underline;
+  }
+  /* Flex row for Add + Back buttons */
+/* .buttonRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+} */
+
+/* Common pill button style */
+.addButton, .backButton {
+  display: inline-block;
+  padding: 12px 30px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 50px; /* pill shape */
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+}
+
+/* Add user button - gradient pill */
+.addButton {
+  background: linear-gradient(135deg, #6e8efb, #a777e3);
+  color: white;
+}
+
+/* Add user hover effect */
+.addButton:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Back button - gradient pill */
+.backButton {
+  background: linear-gradient(135deg, #43e97b, #38f9d7); /* greenish gradient */
+  color: white;
+}
+
+/* Back button hover effect */
+.backButton:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* ✅ Make table scrollable */
+/* .userTable {
+  max-width: 960px;
+  margin: 60px auto;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #333;
+
+  Scrollable */
+  /* max-height: 500px;
+  overflow-y: auto;
+} */
+
+/* ✅ Custom Scrollbar */
+/* .userTable::-webkit-scrollbar {
+  width: 10px;
+}
+
+.userTable::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #a777e3, #6e8efb);
+  border-radius: 10px;
+}
+
+.userTable::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.05);
+  border-radius: 10px;
+} */
+/* ✅ Make only the table body scrollable */
+/* table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 12px;
+  background-color: transparent;
+} */
+
+thead th {
+  position: sticky;
+  top: 0;
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(5px);
+  z-index: 1;
+}
+
+/* ✅ Scroll only tbody */
+/* tbody {
+  display: block;
+  max-height: 400px; /* Adjust height as needed */
+  /* overflow-y: auto;
+} */ */
+
+/* ✅ Keep table headers fixed width */
+thead, tbody tr {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+/* 
+/* ✅ Custom Scrollbar for tbody */
+/* tbody::-webkit-scrollbar {
+  width: 8px;
+}
+
+tbody::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #a777e3, #6e8efb);
+  border-radius: 10px;
+} */
+
+/* tbody::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.05);
+  border-radius: 10px;
+} */ 
+
+
+/* ✅ Make only the table body scrollable */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 12px;
+  background-color: transparent;
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(5px);
+  z-index: 1;
+}
+
+/* ✅ Scroll only tbody */
+tbody {
+  display: block;
+  max-height: 300px; /* Adjust height as needed */
+  overflow-y: auto;
+}
+
+/* ✅ Keep table headers fixed width */
+thead, tbody tr {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+/* ✅ Custom Scrollbar for tbody */
+tbody::-webkit-scrollbar {
+  width: 8px;
+}
+
+tbody::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #a777e3, #6e8efb);
+  border-radius: 10px;
+}
+
+tbody::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.05);
+  border-radius: 10px;
+}

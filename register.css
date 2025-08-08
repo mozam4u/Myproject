@@ -1,0 +1,300 @@
+Base Styles
+body, html {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(to right, #74ebd5, #acb6e5);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  height: 100vh;
+}
+
+/* Scrollbar */
+body::-webkit-scrollbar {
+  width: 10px;
+}
+
+body::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+body::-webkit-scrollbar-thumb {
+  background: #3498db;
+  border-radius: 10px;
+}
+
+body::-webkit-scrollbar-thumb:hover {
+  background: #2980b9;
+}
+
+/* Container */
+.addUser {
+  width: 100%;
+  max-width: 500px;
+  height: 80vh; /* Make card height fixed */
+  margin: 60px auto;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  padding: 30px 40px;
+  box-sizing: border-box;
+  animation: fadeIn 0.8s ease-in-out;
+  overflow-y: auto; /* Card scroll */
+}
+
+/* Scrollbar inside card */
+.addUser::-webkit-scrollbar {
+  width: 8px;
+}
+
+.addUser::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 10px;
+}
+
+.addUser::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}
+
+.addUserForm {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Header */
+.addUser h3 {
+  margin-bottom: 20px;
+  color: #333;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* Link */
+.addUser a {
+  display: inline-block;
+  margin-bottom: 15px;
+  color: #3498db;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.addUser a:hover {
+  color: #2c3e50;
+}
+
+/* Form group */
+.inputGroup {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Labels */
+.inputGroup label {
+  margin-bottom: 6px;
+  color: #555;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Inputs */
+.inputGroup input {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.3s ease;
+}
+
+.inputGroup input:focus {
+  border-color: #2980b9;
+  outline: none;
+}
+
+/* Button */
+.inputGroup button {
+  background-color: #3498db;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.inputGroup button:hover {
+  background-color: #2980b9;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .addUser {
+    padding: 25px 20px;
+    margin: 40px 16px;
+  }
+
+  .addUser h3 {
+    font-size: 20px;
+  }
+}
+
+/* Section Separation */
+.section {
+  margin-bottom: 30px;
+  padding: 15px;
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 12px;
+}
+
+h2 {
+  color: #333;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+/* Table */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 12px;
+  table-layout: auto;
+  max-width: 100%;
+}
+
+thead th {
+  background-color: rgba(255, 255, 255, 0.7);
+  color: #333;
+  font-size: 17px;
+  font-weight: 600;
+  border-bottom: 2px solid #ddd;
+  padding: 12px 16px;
+  text-align: left;
+}
+
+tbody tr {
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 12px;
+  transition: transform 0.2s ease;
+}
+
+tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.8);
+  transform: scale(1.01);
+}
+
+tbody td {
+  padding: 12px 16px;
+  text-align: left;
+  word-wrap: break-word;
+}
+.inputGroup select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
+}
+.modalBackdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.registerModal {
+  background: #fff;
+  padding: 20px 30px;
+  border-radius: 8px;
+  max-width: 400px;
+  width: 90%;
+  position: relative;
+}
+
+.closeButton {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+}
+.modalBackdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.loginModal, .registerModal {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 400px;
+  position: relative;
+}
+
+.closeButton {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.inputGroup {
+  margin-bottom: 15px;
+}
+
+.inputGroup input, .inputGroup select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+}
+
+.registerButton {
+  margin-top: 10px;
+  background: transparent;
+  border: none;
+  color: #007bff;
+  cursor: pointer;
+  text-decoration: underline;
+}

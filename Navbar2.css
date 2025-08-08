@@ -1,0 +1,474 @@
+/* Navbar styles
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: #4CAF50;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  
+  .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+  
+  .nav-links {
+    display: flex;
+    gap: 20px;
+  }
+  
+  .nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    position: relative;
+    transition: color 0.3s ease;
+  }
+  
+  .nav-links a::after {
+    content: "";
+    width: 0%;
+    height: 2px;
+    background: white;
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    transition: 0.3s;
+  }
+  
+  .nav-links a:hover {
+    color: #FFD700;
+  }
+  
+  .nav-links a:hover::after {
+    width: 100%;
+  }
+  
+  .toggle-button {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+  }
+  
+  .toggle-button .bar {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    margin: 4px 0;
+    transition: 0.4s;
+  }
+  
+  /* Responsive */
+  /* @media (max-width: 768px) {
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      background-color: #4CAF50;
+      position: absolute;
+      top: 60px;
+      right: 30px;
+      width: 200px;
+      text-align: center;
+      border-radius: 5px;
+      padding: 10px 0;
+    }
+  
+    .nav-links.open {
+      display: flex;
+    }
+  
+    .toggle-button {
+      display: flex;
+    }
+  }
+   */ 
+   /* Remove scrollbar */
+body {
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif; /* Modern font */
+  background-color: #f4f4f9; /* Light background */
+  height: 100vh;
+}
+
+/* Gradient Navbar with Glassmorphism */
+.wix-navbar {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1); /* Semi-transparent */
+  backdrop-filter: blur(10px); /* Glassmorphism effect */
+  padding: 20px 40px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  transition: background 0.3s ease;
+  border-radius: 20px;
+}
+
+/* Nav container - Flexbox layout */
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Logo Styling */
+.nav-logo {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #fff;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3); /* Glow effect */
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* Logo hover effect */
+.nav-logo:hover {
+  transform: scale(1.1);
+  color: #ff4f58; /* Neon red hover effect */
+  text-shadow: 0 0 15px rgba(255, 79, 88, 0.8); /* Neon glow */
+}
+
+/* Navbar links styling */
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.1rem;
+  position: relative;
+  font-weight: 500;
+  text-transform: uppercase;
+  padding: 8px 0;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* Hover underline effect on navbar links */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 3px;
+  background-color: #ff4f58; /* Neon red underline */
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-links a:hover {
+  color: #ff4f58; /* Neon hover color */
+  transform: translateY(-2px); /* Link hover lift */
+}
+
+/* Mobile Hamburger Menu */
+.nav-toggle {
+  display: none;
+  font-size: 2rem;
+  color: white;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.nav-toggle:hover {
+  color: #ff4f58;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .nav-links {
+    position: absolute;
+    top: 80px;
+    right: 30px;
+    background: rgba(255, 255, 255, 0.9);
+    flex-direction: column;
+    gap: 20px;
+    padding: 25px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    display: none;
+    border-radius: 20px;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+}
+
+/* Homepage Body - Full-screen, Centered content */
+.homepage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+  background-color: #f4f4f9; /* Light background for content */
+  padding: 20px;
+}
+
+/* Heading Styling */
+.homepage h1 {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+  text-transform: capitalize;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1); /* Subtle text shadow */
+}
+
+/* Buttons */
+.home-buttons {
+  margin-top: 30px;
+  display: flex;
+  gap: 20px;
+}
+
+.home-btn {
+  margin: 0;
+  padding: 12px 25px;
+  background-color: #ff4f58; /* Neon red button */
+  color: white;
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 500;
+  border-radius: 30px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Button Hover Effect */
+.home-btn:hover {
+  background-color: #ff7e5f;
+  transform: scale(1.05); /* Button scale effect */
+  box-shadow: 0 6px 20px rgba(255, 79, 88, 0.4); /* Shadow effect */
+}
+
+.home-btn:active {
+  transform: scale(0.98); /* Active click effect */
+}
+/* Dropdown Parent */
+.signin-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+/* SignIn button */
+.signin-link {
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 10px 15px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #6e8efb, #a777e3);
+  transition: all 0.3s ease;
+}
+
+.signin-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Dropdown Panel */
+.signin-panel {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  padding: 10px 0;
+  min-width: 150px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+}
+
+.signin-panel a {
+  padding: 10px 20px;
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+
+.signin-panel a:hover {
+  background: #f0f0f0;
+  color: #6e8efb;
+}
+
+/* Make SignIn button same height as other nav links */
+.signin-link {
+  display: inline-block;
+  color: #fff;
+  font-weight: 500; /* Match other links */
+  cursor: pointer;
+  font-size: 1.1rem; /* Match other links */
+  text-transform: uppercase;
+  position: relative;
+  padding: 8px 0; /* Same vertical padding as .nav-links a */
+  margin-left: 30px; /* Match gap */
+  transition: color 0.3s ease, transform 0.3s ease;
+  background: none; /* Remove gradient for uniform look */
+  border-radius: 0; /* Remove rounded corners */
+  box-shadow: none; /* No shadow */
+}
+
+/* Hover underline effect like other links */
+.signin-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 3px;
+  background-color: #ff4f58; /* Same underline color */
+  transition: width 0.3s ease;
+}
+
+.signin-link:hover::after {
+  width: 100%;
+}
+
+.signin-link:hover {
+  color: #ff4f58;
+  transform: translateY(-2px);
+}
+.nav-links {
+  display: flex;
+  gap: 30px;
+  align-items: center; /* Ensure vertical alignment */
+}
+/* --- Animations --- */
+
+/* Keyframes */
+@keyframes fadeSlideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Apply animation to homepage heading */
+.homepage h1 {
+  animation: fadeSlideDown 1s ease forwards;
+}
+
+/* Apply animation to homepage buttons */
+.home-buttons a {
+  opacity: 0;
+  animation: fadeSlideUp 1s ease forwards;
+  animation-delay: 0.5s;
+}
+
+/* Stagger animation for multiple buttons */
+.home-buttons a:nth-child(2) {
+  animation-delay: 0.7s;
+}
+.home-buttons a:nth-child(3) {
+  animation-delay: 0.9s;
+}
+/* Homepage Section Animation */
+.homepage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+  background-color: #f4f4f9;
+  padding: 20px;
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Floating subtle animation */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Heading Animation */
+.homepage h1 {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+  text-transform: capitalize;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+  
+  opacity: 0;
+  transform: translateY(-30px);
+  animation: fadeSlideDown 1s forwards;
+}
+
+/* Button Group Animation */
+.home-buttons {
+  margin-top: 30px;
+  display: flex;
+  gap: 20px;
+
+  opacity: 0;
+  transform: scale(0.8);
+  animation: fadeScaleUp 1s 0.5s forwards;
+}
+
+/* Fade and slide down */
+@keyframes fadeSlideDown {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fade and scale up */
+@keyframes fadeScaleUp {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+  /* Highlight active nav link */
+.nav-links a.active {
+  color: #ff4f58; /* Change the color of the active link */
+  text-decoration: underline; /* Underline the active link */
+  font-weight: bold; /* Optionally bold the active link */
+}
